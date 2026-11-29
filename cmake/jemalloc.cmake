@@ -23,7 +23,7 @@ ExternalProject_Add(jemalloc
   GIT_PROGRESS TRUE
 
   UPDATE_COMMAND ""
-  PATCH_COMMAND ""
+  PATCH_COMMAND sed -i "s/std::__throw_bad_alloc()/throw std::bad_alloc()/" src/jemalloc_cpp.cpp # GCC >= 16 no longer declares std::__throw_bad_alloc in <new>
 
   SOURCE_DIR "${CMAKE_BINARY_DIR}/3rdparty/jemalloc"
 
