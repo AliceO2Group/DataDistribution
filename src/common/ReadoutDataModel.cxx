@@ -201,8 +201,8 @@ bool ReadoutDataUtils::filterEmptyTriggerBlocks(const char* pData, const std::si
       // check the 64B case
       if (lStopBit1 && pLen == R1.getRDHSize() && lMemSize1 == R1.getRDHSize()) {
         sNumFiltered64Blocks++;
-        if (sNumFiltered128Blocks % 250000 == 0) {
-          IDDLOG("Filtered {} of 64 B blocks in trigger mode.", sNumFiltered128Blocks);
+        if (sNumFiltered64Blocks % 250000 == 0) {
+          IDDLOG("Filtered {} of 64 B blocks in trigger mode.", sNumFiltered64Blocks);
         }
         return true;
       } else if (lStopBit1) {
